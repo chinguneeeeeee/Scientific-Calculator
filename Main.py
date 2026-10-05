@@ -27,64 +27,51 @@ def listOfFunc(index):
               "4. Help\n"
               "5. Go back to the main menu\n")
     elif index == 4:  # Settings menu
-        print("Settings")
         print()
+        print("Settings")
 
 
-def firstFunction(equations):
-    # Return the value of the user's equation
-    print()
-    try:
-        # eval method is considered dangerous code
-        # Because of user's input does not close the brackets
-        # Or misinput could cause the program to fully stop
+def firstFunction(equations):  # Return the value of the user's equation
+    try:  # eval method will throw exceptions if user's input has an error
         answer = eval(equations)
         print(f"{equations} = {answer:.{decimal_precision}f}")
     except ValueError:
         print("Invalid Input. Value Error.")
     except SyntaxError:
         print("Invalid Input. Syntax Error.")
-    # This function is done
 
 
-def factorial(n):  # A simple recursive factorial function
+def factorial(n):  # Recursive factorial function
     if n <= 1:
         return 1
     else:
         return n * factorial(n - 1)
 
 
-def nCr(n, r):
+def nCr(n, r):  # Combination function
     # Initializing the variables
     high = 1
     low = 1
     down = n - r
 
-    # Check which one is the highest
-    # And change its positions
-    if down > r:
+    if down > r:  # Choose the highest to change its positions
         temp = r
         r = down
         down = temp
-    # Calculations using for loop
-    for i in range(n, r, -1):
+
+    for i in range(n, r, -1):  # Calculating the answer
         high = high * i
     for i in range(1, down + 1):
         low = low * i
-    # Use floor division for integer data type
-    answer = high // low
-    # print with formatting
+
+    answer = high // low  # Answer should be an integer
     print(f"{n}C{r} is equal to {answer}")
 
 
 def nPr(n, r):
-    if n == r:  # n - r = 0, 0! = 1
-        answer = factorial(n)
-        print(f"{n}P{r} is equal to {answer}")
-    else:
-        down = n - r
-        answer = factorial(n) // factorial(down)
-        print(f"{n}P{r} is equal to {answer}")
+    down = n - r
+    answer = factorial(n) // factorial(down)
+    print(f"{n}P{r} is equal to {answer}")
 
 
 def secondFunction():
@@ -92,7 +79,7 @@ def secondFunction():
 
     while to_choose != 5:
         listOfFunc(2)
-        # User input to choose the method
+        # Prompt for the methods
         to_choose = int(input("Select the method to use: "))
 
         if to_choose == 1:  # n! - Factorial
@@ -105,7 +92,7 @@ def secondFunction():
 
             if n > r:  # n should be higher than r
                 nCr(n, r)
-            elif n == r:  # theoretically if n is equal to r it will always be 1
+            elif n == r:  # if n is equal to r it will always be 1
                 print(f"{n}C{r} is equal to 1")
             else:
                 print("r is higher than n. Invalid input.")
@@ -116,6 +103,9 @@ def secondFunction():
 
             if n > r:  # n should be higher than r
                 nCr(n, r)
+            elif n == r:  # Permutation property, so it's a factorial of n
+                answer = factorial(n)
+                print(f"{n}P{r} is equal to {answer}")
             else:
                 print("r is higher than n. Invalid input.")
         elif to_choose == 4:  # Instructions for the user
@@ -126,61 +116,49 @@ def secondFunction():
                   "3. Permutation of 2 natural numbers (nPr = n!/(n-r)!)\n"
                   "Example: 7P7 = 7!/(7-7)! = 5040.\n"
                   "Keep in note that, 0! = 1, n should always be higher than r")
-        if to_choose == 5:  # Going back to the main menu
-            print("\nGoing back.")
+        elif to_choose == 5:  # Going back to the main menu
+            print("\nGoing back...")
+        else:
+            print("\nWrong input. Please try again.")
 
 
-def settingsFunction():
-    # TODO add adjustable decimal pointer
-    to_choose = 0
-
-
-def exitFunction(name):
-    # Function that prints goodbye statement
-    print("\nGoodbye, " + name + "! Have a nice day!")
+def exitFunction(name_exit):  # Exit prompt function
+    print("\nGoodbye, " + name_exit + "! Have a nice day!")
 
 
 if __name__ == "__main__":
     # Asking the user's name for the introductory part
-    # name = input("Enter your name: ") TODO remove #
-
+    name = input("Enter your name: ")
     # Introduction
-    # print("Hello ", name, ", this is a scientific calculator.", sep='') TODO remove #
-    conditionToUse = int(input(
-        "Press 1 if you want to use the calculator: "
-    ))  # Ask the user's consent to use the calculator
-    print()
+    print("Hello ", name, ", this is a scientific calculator.\n", sep='')
 
-    if conditionToUse == 1:
-        # Header of the program
-        print("=" * 30 + " CALCULATOR " + "=" * 30)
+    # Header of the frame
+    print("=" * 30 + " CALCULATOR " + "=" * 30)
+    # Initialize the variable
+    functionToUse = 0
 
-        # Initialize the variable
-        functionToUse = 0
+    # While loop to check if the value is between 1 and 5
+    while functionToUse != 5:
+        listOfFunc(1)  # Loop lists until exit
 
-        # While loop to check if the value is between 1 and 5
-        while functionToUse != 5:
-            listOfFunc(1)  # Loop lists until exit
+        # User input whether to choose which function to use
+        functionToUse = int(input("Enter your choice: "))
 
-            # User input whether to choose which function to use
-            functionToUse = int(input("Enter your choice: "))
+        if functionToUse == 1:  # Equation function
+            equation = input("Please enter the equation: ")
+            print()
+            firstFunction(equation)
+        elif functionToUse == 2:  # Combination function
+            secondFunction()
+        # elif functionToUse == 3: # Calculus function
+        #    thirdFunction()
+        elif functionToUse == 4:  # Settings function
+            listOfFunc(4)
+            decimal_precision = int(input("Please enter the decimal precision: "))
+        elif functionToUse == 5:  # User's consent to exit the program
+            exitFunction(name)
+        else:
+            print("\nWrong input. Please try again.")
 
-            if functionToUse == 1:  # Equation function
-                equation = input("Please enter the equation: ")
-                firstFunction(equation)
-            elif functionToUse == 2:  # Combination function
-                secondFunction()
-            # elif functionToUse == 3: # Calculus function
-            #    thirdFunction()
-            elif functionToUse == 4:  # Settings function
-                settingsFunction()
-            elif functionToUse == 5:  # User's consent to exit the program
-                exitFunction(name="Chinguun")  # TODO remove string
-            else:
-                print("\nWrong input. Please try again.")
-
-        # Footer of the program
-        print("=" * 30 + " CALCULATOR " + "=" * 30, end="\n")
-    else:
-        # If the user's input is not 1 then execute a goodbye statement
-        exitFunction(name="Chinguun")  # TODO remove string
+    # Footer of the frame
+    print("=" * 30 + " CALCULATOR " + "=" * 30, end="\n")
