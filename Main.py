@@ -3,10 +3,9 @@
 # Sources: None
 # GitHub Link: https://github.com/chinguneeeeeee/Scientific-Calculator/
 __author__ = "Chinguun"
-# TODO add content to the 2nd and settings function
 # TODO FINAL Project is to implement calculus (d/dx, integration ∫).
 
-# Default the decimal precision to 2 and subject to change from user
+# Default the decimal precision to 2, subject to change from user
 decimal_precision = 2
 
 
@@ -151,7 +150,7 @@ if __name__ == "__main__":
         elif functionToUse == 2:  # Combination function
             secondFunction()
         # elif functionToUse == 3: # Calculus function
-        #    thirdFunction()
+        #    thirdFunction() # TODO on line 6
         elif functionToUse == 4:  # Settings function
             listOfFunc(4)
             decimal_precision = int(input("Please enter the decimal precision: "))
